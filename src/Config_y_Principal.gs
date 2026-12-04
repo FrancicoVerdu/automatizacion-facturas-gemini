@@ -11,8 +11,8 @@ const CONFIG = {
 };
 
 /**
- * Obtiene la clave de API de Gemini de forma perezosa desde las Propiedades del script.
- * Se lee bajo demanda (nunca en el nivel superior de CONFIG) porque onOpen() se ejecuta en AuthMode.NONE.
+ * Obtiene la clave de API de Gemini bajo demanda desde las Propiedades del script.
+ * Se lee únicamente cuando se necesita (nunca en el nivel superior de CONFIG) porque onOpen() se ejecuta en AuthMode.NONE.
  */
 function obtenerGeminiApiKey() {
   const apiKey = String(PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY') ?? '').trim();
@@ -46,7 +46,7 @@ function ejecutarFlujoCompleto() {
       // --- NUEVO: ESCUDO ANTI-DUPLICADOS ---
       const duplicado = buscarArchivoDuplicado(archivo, carpetas.registradas);
       if (duplicado) {
-        console.warn(`⚠️ Archivo duplicado detectado. Ya estaba registrado como "${duplicado.getName()}". Se envía la copia a la papelera de Drive para no duplicar en el Excel.`);
+        console.warn(`⚠️ Archivo duplicado detectado. Ya estaba registrado como "${duplicado.getName()}". Se envía la copia a la papelera de Drive para no duplicar en la hoja de cálculo.`);
         archivo.setTrashed(true); // Manda el archivo repetido a la papelera de Drive
         continue; // Salta al siguiente archivo sin llamar a la IA ni tocar el Excel
       }
@@ -77,7 +77,7 @@ function ejecutarFlujoCompleto() {
       console.error(`❌ Error en ${archivo.getName()}: ${error.message}`);
       // Si el error es por límite de cuota (429), esperamos 15 segundos extra antes de seguir
       if (error.message.includes("Quota") || error.message.includes("429") || error.message.includes("Resource has been exhausted")) {
-        console.log("⚠️ Límite de velocidad detectado. Pausando 15 segundos...");
+        console.log("⚠️ Límite de peticiones detectado. Pausando 15 segundos...");
         Utilities.sleep(15000);
       }
     }
