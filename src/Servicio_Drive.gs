@@ -80,7 +80,7 @@ function buscarArchivoDuplicado(archivoNuevo, carpetaRegistradas) {
         if (!huellaNueva) huellaNueva = obtenerHuellaArchivo(archivoNuevo);
         const huellaExistente = obtenerHuellaArchivo(archExistente);
         
-        // Segundo filtro definitivo: ¿tienen la misma huella dactilar?
+        // Segundo filtro definitivo: ¿tienen la misma huella digital?
         if (huellaNueva === huellaExistente) {
           return archExistente; // ¡Encontrado! Es un duplicado exacto
         }

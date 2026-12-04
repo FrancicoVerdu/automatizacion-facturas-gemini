@@ -216,17 +216,17 @@ function revalidarHojaCompleta() {
       Utilities.sleep(CONFIG.PAUSA_SEGUNDOS * 1000);
 
     } catch (error) {
-      console.error(`❌ Error al re-analizar "${nombreArchivo}": ${error.message}`);
+      console.error(`❌ Error al volver a analizar "${nombreArchivo}": ${error.message}`);
     }
   }
 
   if (i >= listaArchivos.length) {
     props.deleteProperty('INDICE_REVALIDACION');
-    console.log("🎉 ¡Revalidación del 100% de las facturas completada con éxito!");
+    console.log("🎉 ¡Revalidación completa de todas las facturas finalizada con éxito!");
     try {
       SpreadsheetApp.getActiveSpreadsheet().toast(
-        "Se han revalidado y sobrescrito todas las facturas registradas al 100%.",
-        "✅ Revalidación Total Completada",
+        "Se han revalidado y actualizado todas las facturas registradas.",
+        "✅ Revalidación total completada",
         6
       );
     } catch (e) {}
