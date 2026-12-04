@@ -1,0 +1,15 @@
+# Google Apps Script / clasp local config and credentials
+.clasp.json
+.clasprc.json
+
+# Environment and local overrides
+.env
+.env.*
+*.local
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Node dependencies
+node_modules/
